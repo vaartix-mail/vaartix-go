@@ -1,6 +1,6 @@
 # Vaartix Go SDK
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/vaartix-mail/vaartix-go.svg)](https://pkg.go.dev/github.com/vaartix-mail/vaartix-go) [![CI](https://github.com/vaartix-mail/vaartix-go/actions/workflows/ci.yml/badge.svg)](https://github.com/vaartix-mail/vaartix-go/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Go Reference](https://pkg.go.dev/badge/github.com/vaartix-mail/vaartix-go.svg)](https://pkg.go.dev/github.com/vaartix-mail/vaartix-go) [![CI](https://github.com/vaartix-mail/vaartix-go/actions/workflows/ci.yml/badge.svg)](https://github.com/vaartix-mail/vaartix-go/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/vaartix-mail/vaartix-go/blob/main/LICENSE)
 
 The official Go client for [Vaartix](https://vaartix.com), the transactional email API built in India.
 Data stored in India (AWS Mumbai), pricing in ₹.
