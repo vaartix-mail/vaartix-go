@@ -123,18 +123,7 @@ type ListEmailsRequest struct {
 	Since string
 	// Until returns emails created before this time (exclusive). Same formats as Since.
 	Until string
-	// Traffic returns only marketing or only transactional emails.
-	Traffic Traffic
 }
-
-// Traffic is the kind of email: TrafficMarketing or TrafficTransactional.
-type Traffic string
-
-// Traffic values for ListEmailsRequest.
-const (
-	TrafficMarketing     Traffic = "marketing"
-	TrafficTransactional Traffic = "transactional"
-)
 
 // ListEmailsResponse is one page of emails.
 type ListEmailsResponse struct {

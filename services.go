@@ -46,7 +46,6 @@ func (s *EmailsService) List(ctx context.Context, req *ListEmailsRequest) (*List
 		set("domainId", req.DomainID)
 		set("since", req.Since)
 		set("until", req.Until)
-		set("traffic", string(req.Traffic))
 	}
 	path := "/emails"
 	if len(q) > 0 {

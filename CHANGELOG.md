@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- `Emails.List` filters: `Tag`, `DomainID`, `Since`, `Until` and `Traffic` (`TrafficMarketing`,
-  `TrafficTransactional`), plus `Status`, `Search`, `Days` and `APIKeyID`.
+- `Emails.List` filters: `Tag`, `DomainID`, `Since` and `Until`, plus `Status`, `Search`, `Days` and
+  `APIKeyID`.
 
 ## 0.1.0
 
