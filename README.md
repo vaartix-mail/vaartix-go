@@ -85,6 +85,19 @@ page, err := client.Emails.List(ctx, &vaartix.ListEmailsRequest{Limit: 50})
 _, err = client.Emails.Cancel(ctx, "em_...")               // a scheduled email
 ```
 
+Filter the list by tag (`"order"` or `"order:1234"`), sending domain, date range
+(`Since` inclusive, `Until` exclusive; a date or an ISO 8601 time with `Z` or an offset) and traffic:
+
+```go
+page, err := client.Emails.List(ctx, &vaartix.ListEmailsRequest{
+	Tag:     "plan:pro",
+	Since:   "2026-12-01",
+	Until:   time.Now().UTC().Format(time.RFC3339),
+	Traffic: vaartix.TrafficTransactional,
+})
+// Next page: the same filters with Before set to the last email's ID.
+```
+
 ## Webhooks
 
 Check that a webhook request really came from Vaartix before you trust it. Use the **raw** body.

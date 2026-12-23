@@ -101,9 +101,40 @@ type Email struct {
 type ListEmailsRequest struct {
 	// Limit is 1 to 100 (default 20).
 	Limit int
-	// Before returns emails older than this email ID.
+	// Before returns emails older than this email ID. Pass the last email's ID with the
+	// same filters to get the next page.
 	Before string
+	// Status returns only emails with this status, such as "bounced".
+	Status string
+	// Search matches recipients and subjects.
+	Search string
+	// Days returns only emails from the last this many days.
+	Days int
+	// APIKeyID returns only emails sent with this API key.
+	APIKeyID string
+	// Tag returns emails with a tag of this name ("order"), or with this exact name and
+	// value ("order:1234"). Only the first colon splits.
+	Tag string
+	// DomainID returns only emails sent from this sending domain.
+	DomainID string
+	// Since returns emails created at or after this time (inclusive): a date
+	// ("2026-12-01", midnight UTC) or an ISO 8601 time with "Z" or an offset
+	// ("2026-12-01T09:30:00+05:30"). For a time.Time use t.UTC().Format(time.RFC3339).
+	Since string
+	// Until returns emails created before this time (exclusive). Same formats as Since.
+	Until string
+	// Traffic returns only marketing or only transactional emails.
+	Traffic Traffic
 }
+
+// Traffic is the kind of email: TrafficMarketing or TrafficTransactional.
+type Traffic string
+
+// Traffic values for ListEmailsRequest.
+const (
+	TrafficMarketing     Traffic = "marketing"
+	TrafficTransactional Traffic = "transactional"
+)
 
 // ListEmailsResponse is one page of emails.
 type ListEmailsResponse struct {

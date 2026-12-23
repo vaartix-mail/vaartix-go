@@ -29,8 +29,24 @@ func (s *EmailsService) List(ctx context.Context, req *ListEmailsRequest) (*List
 	if req != nil && req.Limit > 0 {
 		q.Set("limit", strconv.Itoa(req.Limit))
 	}
-	if req != nil && req.Before != "" {
-		q.Set("before", req.Before)
+	if req != nil {
+		set := func(k, v string) {
+			if v != "" {
+				q.Set(k, v)
+			}
+		}
+		set("before", req.Before)
+		set("status", req.Status)
+		set("search", req.Search)
+		if req.Days > 0 {
+			q.Set("days", strconv.Itoa(req.Days))
+		}
+		set("apiKeyId", req.APIKeyID)
+		set("tag", req.Tag)
+		set("domainId", req.DomainID)
+		set("since", req.Since)
+		set("until", req.Until)
+		set("traffic", string(req.Traffic))
 	}
 	path := "/emails"
 	if len(q) > 0 {
