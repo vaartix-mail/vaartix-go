@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
+
+- `Emails.List` filters: `Tag`, `DomainID`, `Since` and `Until`, plus `Status`, `Search`, `Days` and
+  `APIKeyID`.
 
 ## 0.1.0
 

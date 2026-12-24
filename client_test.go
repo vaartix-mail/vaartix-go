@@ -106,6 +106,15 @@ func TestEmailsReadAndList(t *testing.T) {
 	if err != nil || !l.HasMore || l.Data[0].ID != "em_2" || c2.path != "/emails?before=em_9&limit=5" {
 		t.Fatalf("got %+v %v %s", l, err, c2.path)
 	}
+	client4, c4 := server(t, 200, `{"data":[],"hasMore":false}`)
+	_, err = client4.Emails.List(context.Background(), &ListEmailsRequest{
+		Before: "em_9", Status: "bounced", Search: "priya", Days: 7, APIKeyID: "key_1",
+		Tag: "plan:pro annual", DomainID: "dom_1", Since: "2026-12-01", Until: "2026-12-08T00:00:00+05:30",
+	})
+	want := "/emails?apiKeyId=key_1&before=em_9&days=7&domainId=dom_1&search=priya&since=2026-12-01&status=bounced&tag=plan%3Apro+annual&until=2026-12-08T00%3A00%3A00%2B05%3A30"
+	if err != nil || c4.path != want {
+		t.Fatalf("got %v %s", err, c4.path)
+	}
 	client3, c3 := server(t, 200, `{"id":"em_3","status":"canceled"}`)
 	s, err := client3.Emails.Cancel(context.Background(), "em_3")
 	if err != nil || s.Status != "canceled" || c3.path != "/emails/em_3/cancel" || c3.method != "POST" {
